@@ -7,27 +7,28 @@ const IncomeExpenses = () => {
 
   const amounts = transactions.map(transaction => transaction.amount);
 
-  const income = amounts
+  const incomeVal = amounts
     .filter(item => item > 0)
-    .reduce((acc, item) => (acc += item), 0)
-    .toFixed(2);
+    .reduce((acc, item) => (acc += item), 0);
 
-    const expense = (
-      amounts.filter(item => item < 0).reduce((acc, item) => (acc += item), 0) *
-      -1
-    ).toFixed(2);
+  const expenseVal = Math.abs(
+    amounts.filter(item => item < 0).reduce((acc, item) => (acc += item), 0)
+  );
+
+  const formattedIncome = `$${incomeVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const formattedExpense = `$${expenseVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
     <div className="inc-exp-container">
-    <div>
-      <h4>Income</h4>
-      <p className="money plus">{income}</p>
+      <div>
+        <h4>Income</h4>
+        <p className="money plus">{formattedIncome}</p>
+      </div>
+      <div>
+        <h4>Expense</h4>
+        <p className="money minus">{formattedExpense}</p>
+      </div>
     </div>
-    <div>
-      <h4>Expense</h4>
-      <p className="money minus">{expense}</p>
-    </div>
-  </div>
   )
 }
 

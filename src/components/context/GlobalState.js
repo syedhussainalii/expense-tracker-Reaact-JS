@@ -27,7 +27,7 @@ export const GlobaProvider = ({ children }) => {
       payload: transaction,
     });
   }
-  
+
 
   return (
     <GlobalContext.Provider
